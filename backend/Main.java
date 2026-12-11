@@ -1,24 +1,64 @@
+
+import java.util.Scanner;
+
 public class Main {
+
     public static void main(String[] args) {
 
-        ApiDetails api1 = new ApiDetails(
-            "Login API",
-            "https://example.com/login"
-        );
+        Scanner sc = new Scanner(System.in);
+        ApiManager manager = new ApiManager();
 
-        ApiDetails api2 = new ApiDetails(
-            "Products API",
-            "https://example.com/products"
-        );
+        while (true) {
 
-        System.out.println("API 1");
-        System.out.println("Name: " + api1.apiName);
-        System.out.println("URL: " + api1.apiUrl);
+            System.out.println("\n========== API SENTINEL ==========");
+            System.out.println("1. Add API");
+            System.out.println("2. View APIs");
+            System.out.println("3. Search API");
+            System.out.println("4. Delete API");
+            System.out.println("5. Exit");
 
-        System.out.println();
+            System.out.print("Enter your choice: ");
+            int choice = sc.nextInt();
+            sc.nextLine();
 
-        System.out.println("API 2");
-        System.out.println("Name: " + api2.apiName);
-        System.out.println("URL: " + api2.apiUrl);
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter API Name: ");
+                    String name = sc.nextLine();
+
+                    System.out.print("Enter API URL: ");
+                    String url = sc.nextLine();
+
+                    manager.addApi(name, url);
+                    break;
+
+                case 2:
+                    manager.displayApis();
+                    break;
+
+                case 3:
+                    System.out.print("Enter API Name to search: ");
+                    String searchName = sc.nextLine();
+
+                    manager.searchApi(searchName);
+                    break;
+
+                case 4:
+                    System.out.print("Enter API Name to delete: ");
+                    String deleteName = sc.nextLine();
+
+                    manager.deleteApi(deleteName);
+                    break;
+
+                case 5:
+                    System.out.println("Thank you for using API Sentinel!");
+                    sc.close();
+                    return;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+        }
     }
 }
