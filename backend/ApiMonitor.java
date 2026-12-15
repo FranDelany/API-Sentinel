@@ -14,6 +14,9 @@ public class ApiMonitor {
 
             connection.setRequestMethod("GET");
 
+            connection.setConnectTimeout(5000);
+            connection.setReadTimeout(5000);
+
             long startTime = System.currentTimeMillis();
 
             int statusCode = connection.getResponseCode();
@@ -41,8 +44,14 @@ public class ApiMonitor {
 
             connection.disconnect();
 
-        } catch (Exception e) {
-            System.out.println("API Connection Failed!");
-        }
+       } catch (Exception e) {
+
+    System.out.println("API Connection Failed!");
+    System.out.println("Error: " + e.getMessage());
+
+    ApiHistory history = new ApiHistory();
+
+    history.saveHistory(apiUrl, 0, 0, "NOT WORKING");
+}
     }
 }
