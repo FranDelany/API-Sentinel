@@ -12,14 +12,25 @@ public class ApiManager {
     }
 
     // Add API
-    void addApi(String name, String url) {
-        ApiDetails api = new ApiDetails(name, url);
-        apiList.add(api);
+void addApi(String name, String url) {
 
-        storage.saveApis(apiList);
+    for (ApiDetails api : apiList) {
 
-        System.out.println("API added successfully!");
+        if (api.apiName.equalsIgnoreCase(name) ||
+            api.apiUrl.equalsIgnoreCase(url)) {
+
+            System.out.println("API already exists!");
+            return;
+        }
     }
+
+    ApiDetails api = new ApiDetails(name, url);
+    apiList.add(api);
+
+    storage.saveApis(apiList);
+
+    System.out.println("API added successfully!");
+}
 
     // View all APIs
     void displayApis() {
