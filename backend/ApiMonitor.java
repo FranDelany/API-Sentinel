@@ -13,6 +13,7 @@ public class ApiMonitor {
                     (HttpURLConnection) url.openConnection();
 
             connection.setRequestMethod("GET");
+            connection.setInstanceFollowRedirects(false);
 
             connection.setConnectTimeout(5000);
             connection.setReadTimeout(5000);
@@ -29,14 +30,32 @@ public class ApiMonitor {
 
             System.out.println("Status Code: " + statusCode);
             System.out.println("Response Time: " + responseTime + " ms");
-
+             
             if (statusCode >= 200 && statusCode < 300) {
-                result = "WORKING";
-                System.out.println("API Status: WORKING");
-            } else {
-                result = "NOT WORKING";
-                System.out.println("API Status: NOT WORKING");
-            }
+
+    result = "SUCCESS";
+    System.out.println("API Status: SUCCESS");
+
+} else if (statusCode >= 300 && statusCode < 400) {
+
+    result = "REDIRECT";
+    System.out.println("API Status: REDIRECT");
+
+} else if (statusCode >= 400 && statusCode < 500) {
+
+    result = "CLIENT ERROR";
+    System.out.println("API Status: CLIENT ERROR");
+
+} else if (statusCode >= 500 && statusCode < 600) {
+
+    result = "SERVER ERROR";
+    System.out.println("API Status: SERVER ERROR");
+
+} else {
+
+    result = "UNKNOWN";
+    System.out.println("API Status: UNKNOWN");
+}
 
             ApiHistory history = new ApiHistory();
 

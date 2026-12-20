@@ -61,12 +61,18 @@ public class ApiHistory {
         }
     }
 
+
 void generateHealthReport() {
 
     int total = 0;
-    int working = 0;
-    int failed = 0;
+    int successful = 0;
+    int redirects = 0;
+    int clientErrors = 0;
+    int serverErrors = 0;
+    int connectionFailures = 0;
+
     long totalResponseTime = 0;
+    int responseCount = 0;
 
     try {
         BufferedReader reader =
@@ -78,18 +84,34 @@ void generateHealthReport() {
 
             total++;
 
-            if (line.contains("Result: WORKING")) {
-                working++;
-            } else {
-                failed++;
+            if (line.contains("Result: SUCCESS") ||
+                line.contains("Result: WORKING")) {
+                successful++;
+
+            } else if (line.contains("Result: REDIRECT")) {
+                redirects++;
+
+            } else if (line.contains("Result: CLIENT ERROR")) {
+                clientErrors++;
+
+            } else if (line.contains("Result: SERVER ERROR")) {
+                serverErrors++;
+
+            } else if (line.contains("Result: NOT WORKING")) {
+                connectionFailures++;
             }
 
             int start = line.indexOf("Response Time: ") + 15;
             int end = line.indexOf(" ms");
 
             if (start >= 15 && end > start) {
-                long time = Long.parseLong(line.substring(start, end));
-                totalResponseTime += time;
+                long time = Long.parseLong(
+                        line.substring(start, end));
+
+                if (time > 0) {
+                    totalResponseTime += time;
+                    responseCount++;
+                }
             }
         }
 
@@ -97,12 +119,17 @@ void generateHealthReport() {
 
         System.out.println("\n========== API HEALTH REPORT ==========");
         System.out.println("Total API Checks: " + total);
-        System.out.println("Successful Checks: " + working);
-        System.out.println("Failed Checks: " + failed);
+        System.out.println("Successful Checks: " + successful);
+        System.out.println("Redirect Checks: " + redirects);
+        System.out.println("Client Errors: " + clientErrors);
+        System.out.println("Server Errors: " + serverErrors);
+        System.out.println("Connection Failures: " + connectionFailures);
 
-        if (total > 0) {
+        if (responseCount > 0) {
             System.out.println("Average Response Time: "
-                    + (totalResponseTime / total) + " ms");
+                    + (totalResponseTime / responseCount) + " ms");
+        } else {
+            System.out.println("Average Response Time: N/A");
         }
 
         System.out.println("=======================================");
@@ -111,5 +138,4 @@ void generateHealthReport() {
         System.out.println("Unable to generate report!");
     }
 }
-
 }
