@@ -5,13 +5,12 @@ import java.net.URL;
 public class ApiMonitor {
 
     void checkApi(String apiUrl) {
+        HttpURLConnection connection = null;
 
         try {
             URL url = new URL(apiUrl);
 
-            HttpURLConnection connection =
-                    (HttpURLConnection) url.openConnection();
-
+           connection = (HttpURLConnection) url.openConnection();
             connection.setRequestMethod("GET");
             connection.setInstanceFollowRedirects(false);
 
@@ -61,9 +60,8 @@ public class ApiMonitor {
 
             history.saveHistory(apiUrl, statusCode, responseTime, result);
 
-            connection.disconnect();
 
-       } catch (Exception e) {
+      } catch (Exception e) {
 
     System.out.println("API Connection Failed!");
     System.out.println("Error: " + e.getMessage());
@@ -71,6 +69,12 @@ public class ApiMonitor {
     ApiHistory history = new ApiHistory();
 
     history.saveHistory(apiUrl, 0, 0, "NOT WORKING");
+
+} finally {
+
+    if (connection != null) {
+        connection.disconnect();
+    }
 }
     }
 }
